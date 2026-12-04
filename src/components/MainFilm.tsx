@@ -32,7 +32,7 @@ export function MainFilm({ film }: { film: StudioFilm | null }) {
 
   return (
     <section className="home-film" id="main-film" ref={section} aria-labelledby="film-title" tabIndex={-1}>
-      <div className="film-screen">
+      <div className={film ? 'film-screen film-screen--video' : 'film-screen'}>
         {film ? (
           <video
             ref={video}
