@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.npm-cache/
+.qa/
+outputs/
+.env
+.env.*
+!.env.example
+*.local

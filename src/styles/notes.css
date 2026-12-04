@@ -1,0 +1,8 @@
+.notes-page { padding-block: clamp(40px, 6vw, 90px) var(--section-space); }
+.notes-page > h1 { font-size: clamp(3rem, 8.6vw, 8rem); line-height: .95; font-weight: 800; letter-spacing: -.052em; }
+.notes-page > p { margin-block: 20px 24px; max-width: 44rem; font-family: var(--font-ko); word-break: keep-all; }
+.notes-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: clamp(28px, 5vw, 68px); }
+.notes-page ol { padding: 0; list-style-position: inside; border-top: 1px solid var(--ink); }
+.notes-page li { padding-block: clamp(16px, 3vw, 35px); border-bottom: 1px solid var(--line); }
+.notes-page li h2 { display: inline; font-size: clamp(1.1rem, 2vw, 1.65rem); font-weight: 750; letter-spacing: -.045em; }
+.notes-page li p { margin-top: 8px; font-family: var(--font-ko); word-break: keep-all; }

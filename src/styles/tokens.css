@@ -1,0 +1,36 @@
+:root {
+  --ink: #1a1a1a;
+  --white: #ffffff;
+  --surface: #e9edef;
+  --deep-green: #00433c;
+  --lime: #d8ff3e;
+  --orange: #ff7a2e;
+  --dark: #141415;
+  --black: #080809;
+  --line: #d3d8db;
+  --dark-line: #444748;
+  --muted: #545a5b;
+  --body-text: #3a3d40;
+  --film-bg: #0e0e10;
+  --film-muted: #c9cdd2;
+  --inverse-muted: #a3a3a3;
+  --work-muted: #9a9ea4;
+  --dark-muted: #b2b6b9;
+  --dark-text: #f2f4f6;
+  --paper: #f8f8f7;
+  --font: 'Montserrat Variable', 'Noto Sans KR Variable', Arial, sans-serif;
+  --font-ko: 'Noto Sans KR Variable', 'Montserrat Variable', Arial, sans-serif;
+  --max-width: 1400px;
+  --gutter: clamp(16px, 4vw, 48px);
+  --edge: max(var(--gutter), calc((100% - var(--max-width)) / 2));
+  --grid-gap: clamp(16px, 2vw, 28px);
+  --header-height: 72px;
+  --section-space: clamp(72px, 10vw, 150px);
+  --ease: cubic-bezier(.2, .7, .1, 1);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --header-height: 64px;
+  }
+}
