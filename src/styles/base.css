@@ -13,6 +13,11 @@ body {
   line-height: 1.6;
 }
 
+.cursor-hidden-after-click,
+.cursor-hidden-after-click * {
+  cursor: none !important;
+}
+
 h1, h2, h3, p, ul, ol, figure, dl, dd { margin: 0; }
 button, input { font: inherit; }
 a { color: inherit; text-decoration: none; }

@@ -1,9 +1,40 @@
+import { useEffect } from 'react'
 import { Link, Outlet, useMatch } from 'react-router-dom'
 import { studio } from '../data/studio'
 
 export function SiteLayout() {
   const workList = Boolean(useMatch('/work'))
   const workActive = Boolean(useMatch('/work/*'))
+
+  useEffect(() => {
+    const root = document.documentElement
+    const finePointer = matchMedia('(any-pointer: fine)')
+
+    function hideCursor(event: MouseEvent) {
+      const pointerType = 'pointerType' in event ? event.pointerType : undefined
+      const isMouse = pointerType ? pointerType === 'mouse' : finePointer.matches
+      if (isMouse && event.button === 0 && event.detail > 0) {
+        root.classList.add('cursor-hidden-after-click')
+      }
+    }
+
+    function showCursor() {
+      root.classList.remove('cursor-hidden-after-click')
+    }
+
+    document.addEventListener('click', hideCursor, true)
+    document.addEventListener('pointermove', showCursor, { passive: true })
+    root.addEventListener('pointerleave', showCursor)
+    window.addEventListener('blur', showCursor)
+
+    return () => {
+      document.removeEventListener('click', hideCursor, true)
+      document.removeEventListener('pointermove', showCursor)
+      root.removeEventListener('pointerleave', showCursor)
+      window.removeEventListener('blur', showCursor)
+      showCursor()
+    }
+  }, [])
 
   return (
     <div className={'site' + (workList ? ' site--dark' : '')}>
