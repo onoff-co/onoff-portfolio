@@ -131,6 +131,16 @@
   color: var(--white);
 }
 .film-control { pointer-events: auto; }
+.film-text.film-text--video {
+  inset: auto calc(var(--edge) * var(--film-inset-factor) + var(--film-tag-inset, 16px)) var(--film-tag-inset, 16px) auto;
+  justify-items: end;
+  transform: none;
+}
+.film-text--video .film-control {
+  width: 44px;
+  background: rgb(14 14 16 / 78%);
+}
+.film-text--video .film-error { padding: 3px 8px; background: var(--film-bg); }
 .film-pause-icon { width: 12px; height: 14px; border-inline: 3px solid currentColor; }
 .film-status, .film-error { color: var(--film-muted); font: 400 .8125rem/1.6 var(--font-ko); }
 

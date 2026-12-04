@@ -61,7 +61,7 @@ export function MainFilm({ film }: { film: StudioFilm | null }) {
           </div>
         )}
         <p className="film-tag" aria-hidden="true">Main Film</p>
-        <div className="film-text">
+        <div className={film ? 'film-text film-text--video' : 'film-text'}>
           {film ? (
             <button type="button" className="film-control" onClick={togglePlayback}>
               {playing ? <span className="film-pause-icon" aria-hidden="true" /> : <FilmPlayIcon />}
@@ -70,7 +70,7 @@ export function MainFilm({ film }: { film: StudioFilm | null }) {
           ) : (
             <span className="film-placeholder-mark" aria-hidden="true"><FilmPlayIcon /></span>
           )}
-          <h2 id="film-title">ON&amp;OFF Main Film</h2>
+          <h2 id="film-title" className={film ? 'visually-hidden' : undefined}>ON&amp;OFF Main Film</h2>
           {!film && <p className="film-status">영상 준비 중</p>}
           {error && <p className="film-error" role="status">영상을 재생할 수 없습니다.</p>}
         </div>

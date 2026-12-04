@@ -17,7 +17,11 @@ export const studio: StudioContent = {
   email: 'hello@onoff.kr',
   description: '브랜딩부터 웹, 마케팅까지. 온앤오프는 하나의 브랜드를 처음부터 끝까지 한 팀으로 만듭니다.',
   figmaUrl: 'https://www.figma.com/design/CIgPXDWXG8l9WBGqaes1PT',
-  mainFilm: null,
+  mainFilm: {
+    src: '/media/studio/onf-brandfilm.mp4',
+    poster: '/media/studio/onf-brandfilm.webp',
+    description: '온앤오프 브랜드 필름',
+  },
 }
 
 export const services = [
