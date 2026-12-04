@@ -12,10 +12,7 @@ export function HomePage() {
   return (
     <main id="content" tabIndex={-1}>
       <section className="wrap home-hero" aria-labelledby="home-title">
-        <div className="hero-meta eyebrow">
-          <p>Brand · Web · Marketing Studio</p>
-          <p>Seoul, KR</p>
-        </div>
+        <p className="hero-meta eyebrow">Brand · Web · Marketing Studio</p>
         <h1 className="hero-title" id="home-title" lang="en" aria-label="Switch ON your brand.">
           <span className="hero-title-row">Switch{' '}<BrandToggle mode="hero" />{' '}ON</span>
           <span>your brand.</span>

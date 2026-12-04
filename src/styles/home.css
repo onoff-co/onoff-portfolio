@@ -3,9 +3,6 @@
   padding-bottom: clamp(40px, 4.45vw, 64px);
 }
 .hero-meta {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
   color: var(--muted);
   margin-bottom: clamp(28px, 3.34vw, 48px);
   font-size: .75rem;
@@ -13,7 +10,6 @@
   letter-spacing: .14em;
   line-height: 1.25;
 }
-.hero-meta p:last-child { flex: none; }
 .hero-title {
   display: grid;
   font-size: clamp(2.02rem, 11.4vw, 10.25rem);
@@ -26,16 +22,18 @@
 .hero-title .brand-toggle--hero {
   width: 1.70em;
   height: .86em;
-  animation: hero-track 4.8s var(--ease) infinite;
+  background: var(--surface);
 }
 .hero-title .brand-toggle--hero > span { animation: hero-knob 4.8s var(--ease) infinite; }
-@keyframes hero-track {
-  0%, 22%, 61%, 100% { background: var(--lime); }
-  36%, 46% { background: var(--surface); }
-}
 @keyframes hero-knob {
-  0%, 22%, 61%, 100% { transform: translateX(0); }
-  36%, 46% { transform: translateX(-136%); }
+  0%, 22%, 61%, 100% {
+    transform: translateX(0);
+    background-color: var(--orange);
+  }
+  36%, 46% {
+    transform: translateX(-136%);
+    background-color: var(--inverse-muted);
+  }
 }
 .home-hero-base {
   display: flex;

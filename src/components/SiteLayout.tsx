@@ -1,6 +1,5 @@
 import { Link, Outlet, useMatch } from 'react-router-dom'
 import { studio } from '../data/studio'
-import { BrandToggle } from './BrandToggle'
 
 export function SiteLayout() {
   const workList = Boolean(useMatch('/work'))
@@ -12,7 +11,7 @@ export function SiteLayout() {
       <header className="site-header">
         <div className="wrap header-inner">
           <Link to="/" className="wordmark" aria-label="ON&OFF 홈">
-            {studio.name} <BrandToggle />
+            {studio.name}
           </Link>
           <nav className="primary-nav" aria-label="주 메뉴">
             <Link to="/work" className={workActive ? 'nav-current' : ''} aria-current={workList ? 'page' : undefined}>Work</Link>

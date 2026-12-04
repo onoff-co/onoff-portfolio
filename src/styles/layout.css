@@ -26,7 +26,6 @@
 .wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   min-height: 44px;
   font-size: 1.25rem;
   font-weight: 800;
@@ -107,7 +106,7 @@
   .primary-nav > .nav-more:not(.pill) { display: none; }
   .primary-nav { gap: clamp(10px, 3vw, 20px); }
   .header-contact { min-height: 36px; padding-inline: clamp(10px, 3.6vw, 14px); font-size: .8125rem; }
-  .wordmark { font-size: 1.125rem; gap: 8px; }
+  .wordmark { font-size: 1.125rem; }
   .contact-inner { padding-block: 80px; }
   .contact-inner > .eyebrow { font-size: .6875rem; }
   .contact-title { margin-block: 32px 14px; font-size: clamp(2.625rem, 11.28vw, 4rem); }
@@ -124,6 +123,6 @@
 
 @media (max-width: 360px) {
   .header-inner, .primary-nav { gap: 8px; }
-  .wordmark { gap: 6px; font-size: 1.05rem; }
+  .wordmark { font-size: 1.05rem; }
   .header-contact { padding-inline: 8px; }
 }
