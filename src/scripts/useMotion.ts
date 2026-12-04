@@ -38,10 +38,27 @@ export function useFilmExpansion() {
 
   useEffect(() => {
     const film = ref.current
-    if (!film || reduced) return
+    if (!film) return
+    const scrollPaddingTop = () => parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
+    let viewportWidth = innerWidth
+    let viewportStart = scrollPaddingTop()
+    let filmAtViewportStart = false
+
     const stop = trackScroll(() => {
+      if (innerWidth !== viewportWidth) {
+        viewportWidth = innerWidth
+        viewportStart = scrollPaddingTop()
+        if (filmAtViewportStart) film.scrollIntoView({ block: 'start', behavior: 'instant' })
+      }
+
       const top = film.getBoundingClientRect().top
-      const progress = Math.max(0, Math.min(1, scrollY / 150, (innerHeight * 0.74 - top) / (innerHeight * 0.57)))
+      filmAtViewportStart = Math.abs(top - viewportStart) <= 2
+      if (reduced) return
+
+      const expansionStart = innerHeight * 0.74
+      const expansionEnd = Math.max(innerHeight * 0.17, viewportStart)
+      const expansionDistance = Math.max(1, expansionStart - expansionEnd)
+      const progress = Math.max(0, Math.min(1, scrollY / 150, (expansionStart - top) / expansionDistance))
       film.style.setProperty('--film-inset-factor', String(1 - progress))
     })
     return () => {
