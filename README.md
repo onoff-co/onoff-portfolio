@@ -19,6 +19,8 @@ npm run preview
 
 GitHub Pages의 배포 소스는 GitHub Actions입니다. `main`에 푸시하면 `.github/workflows/pages.yml`이 타입 검사와 빌드를 실행해 `dist/`를 배포합니다. 프로젝트 사이트의 기본 경로는 GitHub Pages 설정에서 읽습니다.
 
+[`reon/`](reon/)에는 별도의 REON 웹 포트폴리오가 있습니다. 같은 워크플로에서 빌드해 [스튜디오 사이트의 `/reon/` 하위 경로](https://onoff-co.github.io/onoff-portfolio/reon/)에 배포합니다.
+
 ## 파일 구조
 
 ```text
