@@ -1,11 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { BrandToggle } from '../components/BrandToggle'
 import { BrandingChapter, MarketingChapter, WebChapter } from '../components/project/ProjectChapters'
 import { BrandFilm, ProjectCredits, ProjectGallery, ProjectNavigation, ProjectSummary, SectionOptions } from '../components/project/ProjectSections'
 import { colorStyle } from '../components/project/ProjectVisual'
 import { orderedProjects } from '../data/projects'
-import { sectionOptions, type Project, type SectionKey } from '../data/projectTypes'
+import { sectionOptions, type Project, type ProjectEntry, type SectionKey } from '../data/projectTypes'
 import { usePageTitle } from '../scripts/navigation'
 import { publicAsset } from '../scripts/publicAsset'
 import { useMediaMotion, useReducedMotion } from '../scripts/useMotion'
@@ -46,8 +46,8 @@ const templateSections = sectionOptions.map(([key]) => key)
 
 function ProjectDetail({ project, previous, next }: {
   project?: Project
-  previous?: Project
-  next?: Project
+  previous?: ProjectEntry
+  next?: ProjectEntry
 }) {
   usePageTitle(project?.title ?? '프로젝트 상세 틀')
   const available = project ? templateSections.filter((key) => Boolean(project[key])) : templateSections
@@ -83,11 +83,19 @@ function ProjectDetail({ project, previous, next }: {
   )
 }
 
+function StandaloneProject({ path }: { path: string }) {
+  useEffect(() => {
+    window.location.replace(publicAsset(path) + window.location.search + window.location.hash)
+  }, [path])
+  return null
+}
+
 export function ProjectPage() {
   const { slug } = useParams()
   const index = orderedProjects.findIndex((project) => project.slug === slug)
   const project = orderedProjects[index]
   if (!project) return <NotFoundPage project />
+  if ('detailPath' in project) return <StandaloneProject path={project.detailPath} />
   const count = orderedProjects.length
   return (
     <ProjectDetail

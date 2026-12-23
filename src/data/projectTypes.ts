@@ -29,7 +29,7 @@ export interface PaletteColor {
   text: string;
 }
 
-export interface Project {
+interface ProjectListing {
   slug: string;
   order: number;
   selected?: boolean;
@@ -37,14 +37,19 @@ export interface Project {
   ko: string;
   client: string;
   year: number;
-  period: string;
-  device: string;
   scope: readonly Scope[];
   tone: string;
+  thumbnail: ProjectImage;
+}
+
+export type ProjectEntry = Project | (ProjectListing & { detailPath: string });
+
+export interface Project extends ProjectListing {
+  period: string;
+  device: string;
   toneFg: string;
   live?: string;
   heroFilm?: boolean;
-  thumbnail: ProjectImage;
   sections: readonly SectionKey[];
   summary: {
     overview: string;

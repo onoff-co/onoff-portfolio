@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
-import { scopes, type Project, type Scope } from '../data/projectTypes'
+import { projectLink } from '../data/projects'
+import { scopes, type ProjectEntry, type Scope } from '../data/projectTypes'
 import { publicAsset } from '../scripts/publicAsset'
 import { BrandToggle } from './BrandToggle'
 
@@ -34,14 +35,14 @@ export function ScopeChips({ active }: { active: readonly Scope[] }) {
 }
 
 export function ProjectCard({ project, variant, priority = false }: {
-  project: Project
+  project: ProjectEntry
   variant: CardVariant
   priority?: boolean
 }) {
-  const { title, slug, thumbnail, client, year, ko, scope, tone } = project
+  const { title, thumbnail, client, year, ko, scope, tone } = project
   return (
     <article className={'project-card project-card--' + variant}>
-      <Link to={'/work/' + slug} className="project-card-link" aria-label={title + ' 프로젝트 상세'}>
+      <Link {...projectLink(project)} className="project-card-link" aria-label={title + ' 프로젝트 상세'}>
         <figure className="card-image" style={{ '--card-tone': tone } as CSSProperties} data-drift={variant === 'collage' ? (project.order % 3 - 1) * 21 + 7 : undefined}>
           <img src={publicAsset(thumbnail.src)} alt={thumbnail.alt} loading={priority ? 'eager' : 'lazy'} decoding="async" />
         </figure>

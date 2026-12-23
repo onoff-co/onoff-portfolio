@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import specificationUrl from '../../ON&OFF Portfolio.md?url&no-inline'
-import { orderedProjects, projectTemplatePath } from '../data/projects'
+import { orderedProjects, projectLink, projectTemplatePath } from '../data/projects'
 import { studio } from '../data/studio'
 import { usePageTitle } from '../scripts/navigation'
 
@@ -31,7 +31,7 @@ export function DevNotesPage() {
         <Link className="pill outline-pill" to="/">Home</Link>
         <Link className="pill outline-pill" to="/work">Work 목록</Link>
         <Link className="pill outline-pill" to={projectTemplatePath}>상세 틀 보기</Link>
-        {firstProject && <Link className="pill outline-pill" to={'/work/' + firstProject.slug}>Work 상세</Link>}
+        {firstProject && <Link className="pill outline-pill" {...projectLink(firstProject)}>Work 상세</Link>}
       </nav>
       <ol>
         {notes.map(([title, description]) => (

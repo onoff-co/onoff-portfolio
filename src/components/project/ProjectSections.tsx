@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
-import { sectionOptions, type Project, type SectionKey } from '../../data/projectTypes'
+import { projectLink } from '../../data/projects'
+import { sectionOptions, type Project, type ProjectEntry, type SectionKey } from '../../data/projectTypes'
 import { publicAsset } from '../../scripts/publicAsset'
 import { BrandToggle } from '../BrandToggle'
 import { ProjectVisual } from './ProjectVisual'
@@ -67,7 +68,7 @@ export function ProjectCredits({ credits = creditSlots }: { credits?: Project['c
   )
 }
 
-function AdjacentProject({ project, next = false }: { project?: Project; next?: boolean }) {
+function AdjacentProject({ project, next = false }: { project?: ProjectEntry; next?: boolean }) {
   const className = 'adjacent-project' + (next ? ' adjacent-project--next' : '')
   const label = next ? 'Next Project' : 'Previous Project'
   if (!project) {
@@ -79,14 +80,14 @@ function AdjacentProject({ project, next = false }: { project?: Project; next?: 
     )
   }
   return (
-    <Link to={'/work/' + project.slug} className={className}>
+    <Link {...projectLink(project)} className={className}>
       <p className="eyebrow">{label}</p>
       <p><strong>{project.title}</strong> <BrandToggle mode="responsive" /></p>
     </Link>
   )
 }
 
-export function ProjectNavigation({ previous, next }: { previous?: Project; next?: Project }) {
+export function ProjectNavigation({ previous, next }: { previous?: ProjectEntry; next?: ProjectEntry }) {
   return (
     <nav className="project-navigation" aria-label="다른 프로젝트">
       <AdjacentProject project={previous} />
