@@ -163,8 +163,26 @@ a{color:inherit;text-decoration:none}
 .credits dt{color:var(--sub)}
 .credits dd{margin:0;font-weight:600}
 
-.work-link{display:flex;justify-content:center;padding:clamp(36px,5vw,88px) var(--edge);border-top:1px solid var(--ink);color:var(--green);font-size:clamp(20px,2vw,32px);font-weight:500}
-.work-link:focus-visible{outline-offset:-4px}
+.pn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--ink)}
+.pn a{position:relative;display:flex;align-items:center;gap:clamp(18px,2.4vw,40px);padding:clamp(60px,7vw,130px) var(--edge);transition:color .5s var(--ease)}
+.pn a::before{content:"";position:absolute;inset:0;background:var(--tone);transform:scaleX(0);transform-origin:left center;transition:transform .8s var(--ease)}
+.pn a+a::before{transform-origin:right center}
+.pn a>*{position:relative;z-index:1}
+.pn a[href]:is(:hover,:focus-visible){color:#fff}
+.pn a[href]:is(:hover,:focus-visible)::before{transform:scaleX(1)}
+.pn a[href]:is(:hover,:focus-visible) small,.pn a[href]:is(:hover,:focus-visible) em{color:rgba(255,255,255,.8)}
+.pn small,.pn em{transition:color .5s var(--ease)}
+.pn a+a{border-left:1px solid var(--line);flex-direction:row-reverse;text-align:right}
+.pn small{display:block;font:600 clamp(10px,.9vw,12px)/1.4 var(--f-display);letter-spacing:.18em;text-transform:uppercase;color:var(--green);margin-bottom:18px}
+.pn strong{display:block;overflow-wrap:anywhere;font:600 clamp(32px,4.4vw,84px)/.95 var(--f-display);letter-spacing:-.045em;transition:transform .6s var(--ease)}
+.pn em{display:block;font:400 clamp(13px,1vw,15px)/1.6 var(--f-body);font-style:normal;color:var(--sub);margin-top:14px}
+.pn .arrow{flex:none;width:clamp(56px,6vw,108px);height:clamp(56px,6vw,108px);border-radius:50%;background:var(--tone);color:#fff;display:grid;place-items:center;font:500 clamp(22px,2.4vw,40px)/1 var(--f-display);transition:transform .6s var(--ease),background .5s,color .5s}
+.pn a[href]:is(:hover,:focus-visible) .arrow{transform:scale(1.08);background:#fff;color:var(--tone)}
+@media (hover:none){.pn a{box-shadow:inset 0 -4px 0 var(--tone)}}
+.pn a[href]:first-child:is(:hover,:focus-visible) strong{transform:translateX(-12px)}
+.pn a+a[href]:is(:hover,:focus-visible) strong{transform:translateX(12px)}
+.pn a[aria-disabled="true"]{cursor:default}
+.pn em span{white-space:nowrap}
 footer{border-top:1px solid var(--line);color:var(--sub)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding-block:26px;font:500 12px/1 var(--f-display);letter-spacing:.06em}
 
@@ -197,6 +215,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
   .pair .sm{width:100%}
   .pair .fill>img,.pair .fill>video{position:static;height:auto}
   .credits dl{grid-template-columns:1fr}
+  .pn{grid-template-columns:1fr}
+  .pn a+a{border-left:0;border-top:1px solid var(--line)}
 }
 </style>
 </head>
@@ -366,7 +386,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
         <h2 data-reveal>A quiet<br>brand site.</h2>
         <div class="txt" data-reveal><b>판매보다 이야기를 먼저 보여주는 브랜드 사이트</b><p>브랜드 스토리, 심볼, 라인업, 원료, 철학을 한 페이지 흐름으로 담고, 구매는 첫 화면을 지나면 나타나는 버튼 하나로만 스토어에 잇습니다. 히어로는 브랜드 필름의 첫 장면을 무음 루프로 씁니다.</p><p>방문의 대부분이 SNS에서 넘어오는 모바일이라, 화면 하나에 문장 하나만 보이도록 모바일 기준으로 먼저 설계하고 태블릿·데스크톱으로 넓혔습니다.</p><span class="spec">Desktop · Tablet · Mobile</span></div>
       </div>
-      <a class="visit" href="https://onoff-co.github.io/onoff-portfolio/reon/" target="_blank" rel="noopener" data-reveal>
+      <a class="visit" href="https://onoff-co.github.io/reon-web-portfolio/" target="_blank" rel="noopener" data-reveal>
         <span class="v-l"><small>Live Site</small><b>르온 브랜드 사이트 직접 둘러보기</b></span>
         <span class="v-r">VISIT SITE<i aria-hidden="true">↗</i></span>
       </a>
@@ -447,7 +467,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
   </div>
 </section>
 
-<a class="work-link" href="../../work">전체 작업 보기</a>
+<nav class="pn" aria-label="다른 프로젝트">
+  <a role="link" aria-disabled="true" class="prev" style="--tone:#FF7A2E">
+    <span class="arrow" aria-hidden="true">←</span>
+    <div><small>Previous Project</small><strong>Mono Living</strong><em>모노 리빙 쇼핑몰 리뉴얼 <span>· 준비 중</span></em></div>
+  </a>
+  <a role="link" aria-disabled="true" class="next" style="--tone:#00433C">
+    <span class="arrow" aria-hidden="true">→</span>
+    <div><small>Next Project</small><strong>Bloom Skin Clinic</strong><em>블룸 피부과 브랜드 리뉴얼 <span>· 준비 중</span></em></div>
+  </a>
+</nav>
 </main>
 
 <footer><div class="wrap"><span>© 2026 ON&amp;OFF</span><span>Brand · Web · Marketing Studio</span></div></footer>
